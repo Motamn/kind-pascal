@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shamash & Adad — Babylonian Iraqi Weather Portal</title>
+  
+  <!-- SEO Meta Tags -->
+  <meta name="description" content="Experience real-time global weather conditions mapped to the deities, mythology, and agricultural wisdom of ancient Babylon and Mesopotamia.">
+  <meta name="keywords" content="weather, Babylon, Iraq, Baghdad, Shamash, Adad, ancient Mesopotamia, climate, Tigris, Euphrates">
+  <meta name="author" content="Antigravity">
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700;900&family=Outfit:wght@300;400;600;800&family=Reem+Kufi:wght@400;700&family=Amiri:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+  
+  <!-- Main Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="theme-shamash">
+  
+  <!-- HTML5 Canvas for dynamic atmospheric particle effects -->
+  <canvas id="weather-particles-canvas" aria-hidden="true"></canvas>
+  
+  <!-- Full-bleed Scenic Ambient Art Background -->
+  <div class="scenic-background" aria-hidden="true"></div>
+  <div class="scenic-overlay" aria-hidden="true"></div>
+
+  <!-- Main Layout Container -->
+  <div class="app-container">
+    
+    <!-- Header -->
+    <header class="app-header">
+      <div class="logo-area">
+        <span class="cuneiform-icon" aria-hidden="true">𒀭</span>
+        <div class="title-group">
+          <h1 id="app-main-title">SHAMASH & ADAD</h1>
+          <p class="subtitle" id="app-subtitle">Babylonian Iraqi Weather Portal</p>
+        </div>
+      </div>
+      
+      <!-- Search Component -->
+      <div class="search-container" id="weather-search-container">
+        <form class="search-form" id="city-search-form" autocomplete="off" onsubmit="event.preventDefault();">
+          <label for="city-search-input" class="sr-only">Search for a city...</label>
+          <div class="search-input-wrapper">
+            <span class="search-icon" aria-hidden="true">🔍</span>
+            <input 
+              type="text" 
+              id="city-search-input" 
+              placeholder="Search cities (e.g. Baghdad, London, Babylon)..." 
+              aria-label="Search cities"
+              aria-autocomplete="list"
+              aria-controls="search-suggestions-list"
+            >
+            <button type="button" id="clear-search-btn" class="clear-btn" aria-label="Clear search" style="display: none;">✕</button>
+          </div>
+          
+          <!-- Autocomplete suggestions dropdown -->
+          <ul class="suggestions-list" id="search-suggestions-list" role="listbox" aria-label="City search suggestions" style="display: none;">
+            <!-- Rendered dynamically via JS -->
+          </ul>
+        </form>
+      </div>
+    </header>
+
+    <!-- Historic Mesopotamian Quick Selector -->
+    <section class="quick-selector" aria-label="Mesopotamian Cities Quick Select">
+      <div class="selector-scroll">
+        <button class="city-chip active" id="chip-babylon" data-city="Hillah" data-lat="32.4833" data-lon="44.4333" data-historical="Bābil / Babylon">
+          <span class="chip-title">Babylon</span>
+          <span class="chip-subtitle">Bābil</span>
+        </button>
+        <button class="city-chip" id="chip-baghdad" data-city="Baghdad" data-lat="33.3406" data-lon="44.4009" data-historical="Madīnat al-Salām">
+          <span class="chip-title">Baghdad</span>
+          <span class="chip-subtitle">Peace City</span>
+        </button>
+        <button class="city-chip" id="chip-ur" data-city="Nasiriyah" data-lat="31.0500" data-lon="46.2500" data-historical="Ur / Tal al-Muqayyar">
+          <span class="chip-title">Ur of Chaldees</span>
+          <span class="chip-subtitle">Al-Muqayyar</span>
+        </button>
+        <button class="city-chip" id="chip-nineveh" data-city="Mosul" data-lat="36.3350" data-lon="43.1189" data-historical="Ninua / Nineveh">
+          <span class="chip-title">Nineveh</span>
+          <span class="chip-subtitle">Al-Mawsil</span>
+        </button>
+        <button class="city-chip" id="chip-basra" data-city="Basra" data-lat="30.5081" data-lon="47.7975" data-historical="Al-Basrah">
+          <span class="chip-title">Basra</span>
+          <span class="chip-subtitle">Al-Basrah</span>
+        </button>
+        <button class="city-chip" id="chip-erbil" data-city="Erbil" data-lat="36.1911" data-lon="44.0094" data-historical="Arba'ilu / Erbil">
+          <span class="chip-title">Erbil</span>
+          <span class="chip-subtitle">Hawler</span>
+        </button>
+        <button class="city-chip" id="chip-samarra" data-city="Samarra" data-lat="34.1953" data-lon="43.8742" data-historical="Surra Man Ra'a">
+          <span class="chip-title">Samarra</span>
+          <span class="chip-subtitle">Surra Man Ra'a</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Main Grid Dashboard -->
+    <main class="dashboard-grid">
+      
+      <!-- Primary Weather Display Card -->
+      <article class="weather-panel primary-panel glass-card" id="primary-weather-card">
+        <div class="tablet-header">
+          <div class="location-details">
+            <h2 id="current-city-name" class="city-name">Babylon</h2>
+            <p id="current-country" class="country-name">Iraq / Mesopotamian Plains</p>
+            <p id="local-datetime" class="local-time">May 20, 2026 • 20:15</p>
+          </div>
+          <div class="pantheon-badge" id="deity-badge-container">
+            <div class="deity-avatar" id="deity-avatar-icon">☀️</div>
+            <div class="deity-meta">
+              <span class="pantheon-label">Active Deity</span>
+              <h3 class="deity-name" id="current-deity-name">SHAMASH</h3>
+            </div>
+          </div>
+        </div>
+
+        <div class="weather-row">
+          <!-- Big Temp -->
+          <div class="temperature-display">
+            <span class="temp-val" id="current-temperature">38</span>
+            <span class="temp-unit" aria-label="Degrees Celsius">°C</span>
+          </div>
+
+          <div class="condition-description">
+            <h3 class="condition-title" id="current-condition-text">Glorious Sunshine</h3>
+            <p class="condition-myth" id="current-deity-lore">Shamash shines upon the brick walls of Esagila, blessing the land with light and warmth.</p>
+          </div>
+        </div>
+
+        <!-- Meteorological Metrics Grid -->
+        <div class="metrics-grid" role="region" aria-label="Current Weather Metrics">
+          <div class="metric-card" id="metric-wind">
+            <span class="metric-icon" aria-hidden="true">💨</span>
+            <div class="metric-info">
+              <span class="metric-label">Marduk's Breath (Wind)</span>
+              <span class="metric-value" id="val-wind">14 km/h</span>
+            </div>
+          </div>
+          
+          <div class="metric-card" id="metric-humidity">
+            <span class="metric-icon" aria-hidden="true">💧</span>
+            <div class="metric-info">
+              <span class="metric-label">Tigris Moisture (Humidity)</span>
+              <span class="metric-value" id="val-humidity">22%</span>
+            </div>
+          </div>
+
+          <div class="metric-card" id="metric-uv">
+            <span class="metric-icon" aria-hidden="true">☀️</span>
+            <div class="metric-info">
+              <span class="metric-label">Sun Radiance (UV Index)</span>
+              <span class="metric-value" id="val-uv">9 (Extreme)</span>
+            </div>
+          </div>
+
+          <div class="metric-card" id="metric-pressure">
+            <span class="metric-icon" aria-hidden="true">⚖️</span>
+            <div class="metric-info">
+              <span class="metric-label">Atmosphere (Pressure)</span>
+              <span class="metric-value" id="val-pressure">1008 hPa</span>
+            </div>
+          </div>
+
+          <div class="metric-card" id="metric-clouds">
+            <span class="metric-icon" aria-hidden="true">☁️</span>
+            <div class="metric-info">
+              <span class="metric-label">Sky Veil (Cloud Cover)</span>
+              <span class="metric-value" id="val-clouds">0%</span>
+            </div>
+          </div>
+
+          <div class="metric-card" id="metric-rain-chance">
+            <span class="metric-icon" aria-hidden="true">☔</span>
+            <div class="metric-info">
+              <span class="metric-label">Adad's Favor (Rain Chance)</span>
+              <span class="metric-value" id="val-rain-chance">0%</span>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Ancient Calendar & Historical Lore Card -->
+      <aside class="weather-panel lore-panel glass-card" id="mesopotamian-lore-card">
+        <div class="tablet-pattern-top" aria-hidden="true"></div>
+        <div class="lore-content">
+          <div class="lore-header">
+            <span class="lore-cuneiform" aria-hidden="true">𒀀 𒆠 𒌅</span>
+            <h2 id="calendar-header-title">THE BABYLONIAN CALENDAR</h2>
+          </div>
+          <hr class="lore-divider">
+          
+          <div class="calendar-month-box">
+            <span class="month-label">Current Babylonian Month</span>
+            <h3 class="month-name-ancient" id="babylonian-month-name">Aiaru (Month of Flowers)</h3>
+            <p class="month-gregorian" id="babylonian-month-dates">Approx. May - June</p>
+          </div>
+
+          <div class="lore-body">
+            <h4 class="lore-subheading">Agricultural Cycle of the Rivers</h4>
+            <p id="lore-calendar-text" class="lore-description">
+              During the month of Aiaru, the Tigris and Euphrates rivers reach their peak discharge from the melting northern snows. Ancient farmers prepare for irrigation gates to open, tending to barley fields and date palm orchards under Shamash's growing strength.
+            </p>
+          </div>
+          
+          <div class="mesopotamian-proverb">
+            <p class="proverb-text" id="lore-proverb-text">"He who does not build a house in the hot season, will not have shelter when the winter rain pours."</p>
+            <cite class="proverb-citation">— Sumerian Clay Tablet Proverb</cite>
+          </div>
+        </div>
+        <div class="tablet-pattern-bottom" aria-hidden="true"></div>
+      </aside>
+
+      <!-- 24-Hour Forecast Card (Carousel) -->
+      <section class="weather-panel forecast-hourly-panel glass-card" id="hourly-forecast-section" aria-label="Hourly Forecast">
+        <h2 class="panel-section-title">24-Hour Solar Path</h2>
+        <div class="hourly-carousel-container" id="hourly-carousel">
+          <!-- Rendered dynamically via JS -->
+          <div class="loading-state">Gazing at the stars for coordinates...</div>
+        </div>
+      </section>
+
+      <!-- 7-Day Forecast Card -->
+      <section class="weather-panel forecast-daily-panel glass-card" id="daily-forecast-section" aria-label="7-Day Daily Forecast">
+        <h2 class="panel-section-title">7-Day Agricultural Forecast</h2>
+        <div class="daily-forecast-list" id="daily-forecast-list">
+          <!-- Rendered dynamically via JS -->
+          <div class="loading-state">Consulting the clay tablets...</div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="app-footer">
+      <div class="footer-content">
+        <div class="footer-cuneiform-row" aria-hidden="true">𒀭 𒂗 𒆤 𒀭 𒂗 𒆠 𒀭 𒀭 𒌋 𒀭 𒌓</div>
+        <p>© 2026 Shamash & Adad Weather Portal. Real-time global meteorological data synchronized with ancient Babylonian calendar cycles.</p>
+        <p class="data-attribution">Meteorology retrieved from <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo API</a>. Astronomical geocoding powered by open search indices.</p>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Core Logic Script -->
+  <script src="app.js"></script>
+</body>
+</html>
